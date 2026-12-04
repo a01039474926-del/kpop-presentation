@@ -251,7 +251,7 @@
     </section>
 
     <!-- 02 -->
-    <section class="slide s2" data-notes="2025년 3월 97위로 진입해 5월 61위까지 올랐다가, 6월 98위로 밀려납니다. 그리고 48주 동안 차트에 없습니다. 2026년 5월에 65위로 다시 들어오고, 6월 15위, 7월 2위까지 올랐습니다. 7~9월 1위는 골든이 가져갔고, 러브어택은 8월에 15위까지 다시 올랐다가 9월 중순 25위로 내려앉습니다. 9월 넷째 주 19위, 10월 10일 15위, 11월 28일 47위로 내려왔지만 여전히 100위 안입니다. 핵심은 48주 공백 뒤의 재진입입니다.">
+    <section class="slide s2" data-notes="2025년 3월 97위로 진입해 5월 61위까지 올랐다가, 6월 98위로 밀려납니다. 그리고 48주 동안 차트에 없습니다. 2026년 5월에 65위로 다시 들어오고, 6월 15위, 7월 2위까지 올랐습니다. 7월 말부터 9월 중순까지는 15~26위 사이를 오갔습니다. 8월에 15위까지 다시 올랐다가 9월 중순 25위로 내려앉았고, 9월 넷째 주 19위, 10월 10일 15위, 11월 28일 47위로 내려왔지만 여전히 100위 안입니다. 핵심은 48주 공백 뒤의 재진입입니다.">
       <div class="inner">
         <span class="kicker">02 · 한 곡의 궤적</span>
         <h2>한 곡의 3년: 97위 → 48주 공백 → 27주</h2>
@@ -517,9 +517,6 @@
     add("rect", {x:gmid - 13, y:padT, width:26, height:H-padT-padB, fill:"rgba(255,255,255,.03)", stroke:"rgba(255,255,255,.12)", "stroke-dasharray":"3 6", "stroke-width":1, rx:6});
     add("text", {x:gmid, y:gmidY, fill:"#8ba399", "font-size":13, "font-weight":700, "text-anchor":"middle", transform:"rotate(-90 " + gmid + " " + gmidY + ")"}, "48주 차트 아웃");
 
-    // Jul-Sep context (#1 was Golden; weekly ranks now real)
-    add("text", {x:x(startI + 12), y:padT + 18, fill:"#6f857c", "font-size":11, "font-weight":600, "text-anchor":"middle"}, "7–9월 1위는 골든");
-
     function seg(a,b){
       return LA26.slice(a,b+1).map(function(r,j){ return x(startI+a+j) + "," + y(r); }).join(" ");
     }
@@ -536,6 +533,9 @@
     var p25 = LA25.map(function(r, j){ return x(j) + "," + y(r); }).join(" ");
     add("polyline", {points:p25, fill:"none", stroke:"#8aa0a8", "stroke-width":2.4, "stroke-linejoin":"round", "stroke-linecap":"round", opacity:.9});
 
+    // bridge across the 48-week gap
+    add("polyline", {points:x(n1 - 1) + "," + y(98) + " " + x(startI) + "," + y(65), fill:"none", stroke:"#8aa0a8", "stroke-width":2.4, "stroke-linejoin":"round", "stroke-linecap":"round", opacity:.9});
+
     // dots
     LA25.forEach(function(r, j){ add("circle", {cx:x(j), cy:y(r), r:2.6, fill:"#8aa0a8"}); });
     LA26.forEach(function(r, j){
@@ -547,7 +547,7 @@
     function label(px, py, txt, fill, anchor, size, weight){
       add("text", {x:px, y:py, fill:fill, "font-size":size || 13, "font-weight":weight || 700, "text-anchor":anchor || "start"}, txt);
     }
-    label(x(n1 - 1) + 8, y(98) - 2, "98위", "#aebdc4");
+    label(x(n1 - 1) + 8, y(98) + 12, "98위", "#aebdc4");
     label(x(startI) + 9, y(65) - 10, "5월 · 65위 재진입", "#e7f0ea");
     label(x(startI + 7) - 8, y(2) - 10, "7월 · 2위", "#cdf36b", "end", 15, 800);
     label(x(startI + 17) + 8, y(19) - 16, "9월 · 19위", "#aebdc4");
