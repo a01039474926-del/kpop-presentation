@@ -511,8 +511,7 @@
     function label(px, py, txt, fill, anchor, size, weight){
       add("text", {x:px, y:py, fill:fill, "font-size":size || 13, "font-weight":weight || 700, "text-anchor":anchor || "start"}, txt);
     }
-    label(x(0) + 9, y(97) + 4, "3월 · 97위", "#aebdc4");
-    label(x(n1 - 1) - 8, y(98) - 11, "6월 · 98위 이탈", "#aebdc4", "end");
+    label(x(n1 - 1) + 8, y(98) - 2, "98위", "#aebdc4");
     label(x(startI) + 9, y(65) - 10, "5월 · 65위 재진입", "#e7f0ea");
     label(x(oneI) + 12, y(1) + 20, "7월 · 1위", "#cdf36b", "start", 16, 800);
     label((x(oneI) + x(startI + 16)) / 2, 20, "9주 연속 1위", "#cdf36b", "middle", 13.5, 800);
