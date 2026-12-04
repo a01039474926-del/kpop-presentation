@@ -251,11 +251,11 @@
     </section>
 
     <!-- 02 -->
-    <section class="slide s2" data-notes="2025년 3월 97위로 진입해 5월 61위까지 올랐다가, 6월 98위로 밀려납니다. 그리고 48주 동안 차트에 없습니다. 2026년 5월에 65위로 다시 들어오고, 6월 15위, 7월 2위까지 올랐습니다. 7~9월 1위는 골든이 가져갔고, 러브어택은 9월 19위, 10월 10일 15위, 11월 28일 47위로 내려왔지만 여전히 100위 안입니다. 핵심은 48주 공백 뒤의 재진입입니다.">
+    <section class="slide s2" data-notes="2025년 3월 97위로 진입해 5월 61위까지 올랐다가, 6월 98위로 밀려납니다. 그리고 48주 동안 차트에 없습니다. 2026년 5월에 65위로 다시 들어오고, 6월 15위, 7월 2위까지 올랐습니다. 7~9월 1위는 골든이 가져갔고, 러브어택은 8월에 15위까지 다시 올랐다가 9월 중순 25위로 내려앉습니다. 9월 넷째 주 19위, 10월 10일 15위, 11월 28일 47위로 내려왔지만 여전히 100위 안입니다. 핵심은 48주 공백 뒤의 재진입입니다.">
       <div class="inner">
         <span class="kicker">02 · 한 곡의 궤적</span>
         <h2>한 곡의 3년: 97위 → 48주 공백 → 27주</h2>
-        <div class="chart-card"><svg id="laChart" role="img" aria-label="리센느 LOVE ATTACK의 주간 순위 변화. 2025년 3월 97위에서 6월 98위로 이탈, 48주 공백 후 2026년 5월 65위로 재진입, 7월 2위, 11월 28일 47위까지 27주 연속 100위 안."></svg></div>
+        <div class="chart-card"><svg id="laChart" role="img" aria-label="리센느 LOVE ATTACK의 주간 순위 변화. 2025년 3월 97위에서 6월 98위로 이탈, 48주 공백 후 2026년 5월 65위로 재진입, 7월 2위, 8월 15위, 11월 28일 47위까지 27주 연속 100위 안."></svg></div>
         <div class="kpis">
           <div class="kpi"><div class="kpi-n">97위</div><div class="kpi-l">2025년 3월 · 첫 진입</div></div>
           <div class="kpi"><div class="kpi-n">48주</div><div class="kpi-l">차트 밖 공백</div></div>
@@ -481,7 +481,7 @@
 
   /* ---------------- LOVE ATTACK chart ---------------- */
   var LA25 = [97,89,88,81,67,64,61,64,71,85,89,90,98];
-  var LA26 = [65,15,8,5,5,5,3,2, null,null,null,null,null,null,null,null,null, 19,21,15,18,28,31,34,41,49,47];
+  var LA26 = [65,15,8,5,5,5,3,2, 19,18,23,15,21,22,26,25,25, 19,21,15,18,28,31,34,41,49,47];
 
   function buildChart(){
     var svg = document.getElementById("laChart");
@@ -517,12 +517,8 @@
     add("rect", {x:gmid - 13, y:padT, width:26, height:H-padT-padB, fill:"rgba(255,255,255,.03)", stroke:"rgba(255,255,255,.12)", "stroke-dasharray":"3 6", "stroke-width":1, rx:6});
     add("text", {x:gmid, y:gmidY, fill:"#8ba399", "font-size":13, "font-weight":700, "text-anchor":"middle", transform:"rotate(-90 " + gmid + " " + gmidY + ")"}, "48주 차트 아웃");
 
-    // Jul-Sep band (exact weekly ranks not used; #1 was Golden)
-    var b1 = startI + 8, b2 = startI + 16;
-    var bx1 = x(b1), bx2 = x(b2);
-    add("rect", {x:bx1, y:padT, width:bx2-bx1, height:H-padT-padB, fill:"rgba(255,255,255,.025)", stroke:"rgba(255,255,255,.10)", "stroke-dasharray":"3 6", "stroke-width":1, rx:6});
-    add("text", {x:(bx1+bx2)/2, y:padT+18, fill:"#8ba399", "font-size":12, "font-weight":700, "text-anchor":"middle"}, "7–9월");
-    add("text", {x:(bx1+bx2)/2, y:padT+34, fill:"#6f857c", "font-size":10.5, "font-weight":600, "text-anchor":"middle"}, "1위는 골든");
+    // Jul-Sep context (#1 was Golden; weekly ranks now real)
+    add("text", {x:x(startI + 12), y:padT + 18, fill:"#6f857c", "font-size":11, "font-weight":600, "text-anchor":"middle"}, "7–9월 1위는 골든");
 
     function seg(a,b){
       return LA26.slice(a,b+1).map(function(r,j){ return x(startI+a+j) + "," + y(r); }).join(" ");
@@ -532,11 +528,9 @@
       return "M " + x(startI+a) + " " + (H-padB) + " L " + pts.join(" L ") + " L " + x(startI+b) + " " + (H-padB) + " Z";
     }
 
-    // 2026: known runs W22-W29 and W39-W48
-    add("path", {d:area(0,7), fill:"rgba(205,243,107,.07)", stroke:"none"});
-    add("path", {d:area(17,26), fill:"rgba(205,243,107,.07)", stroke:"none"});
-    add("polyline", {points:seg(0,7), fill:"none", stroke:"#cdf36b", "stroke-width":3.4, "stroke-linejoin":"round", "stroke-linecap":"round"});
-    add("polyline", {points:seg(17,26), fill:"none", stroke:"#cdf36b", "stroke-width":3.4, "stroke-linejoin":"round", "stroke-linecap":"round"});
+    // 2026: W22-W48 (continuous)
+    add("path", {d:area(0,26), fill:"rgba(205,243,107,.07)", stroke:"none"});
+    add("polyline", {points:seg(0,26), fill:"none", stroke:"#cdf36b", "stroke-width":3.4, "stroke-linejoin":"round", "stroke-linecap":"round"});
 
     // 2025 line
     var p25 = LA25.map(function(r, j){ return x(j) + "," + y(r); }).join(" ");
