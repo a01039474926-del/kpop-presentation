@@ -1,4 +1,4 @@
-# 삭제된 줄 알았던 LOVE ATTACK, 27주째 차트인 중
+# 역주행의 신화 / LOVE ATTACK
 
 **리센느 〈LOVE ATTACK〉 역주행 분석 · 발표 대본**
 
